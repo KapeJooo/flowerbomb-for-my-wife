@@ -600,7 +600,18 @@ li.on .play::before { border: 0; width: 10px; height: 11px; margin: 0; backgroun
     return { step: 260 + (i % 4) * 30, n: n };
   }
   // Real audio files published beside the page (null = no file yet, so the music-box tune plays).
-  var FILES = ['audio/01.mp3', null, 'audio/03.mp3', 'audio/04.mp3', 'audio/05.mp3', 'audio/06.mp3', 'audio/07.mp3', 'audio/08.mp3', 'audio/09.mp3', 'audio/10.mp3'];
+var FILES = [
+    '01.mp3',
+    '02.mp3',
+    '03.mp3',
+    '04.mp3',
+    '05.mp3',
+    '06.mp3',
+    '07.mp3',
+    '08.mp3',
+    '09.mp3',
+    '10.mp3'
+];  
   var SONGS = PLAYLIST.map(function (p, i) { return mkSong(i); });
   tracks.innerHTML = PLAYLIST.map(function (p, i) {
     var num = ('0' + (i + 1)).slice(-2);
