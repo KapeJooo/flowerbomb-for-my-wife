@@ -647,15 +647,37 @@ var FILES = [
       if (stepN >= song.n.length * 3) { playTrack((i + 1) % SONGS.length); return; }
       ping(song.n[stepN % song.n.length]); stepN++;
     }, song.step);
-  }
   function playFile(i, src, title) {
-    var a = new Audio(src); aud = a; a.preload = 'auto';
+    var a = new Audio(src);
+    aud = a;
+    a.preload = 'auto';
+
     status.textContent = 'Now playing: ' + title;
-    a.onended = function () { playTrack((i + 1) % SONGS.length); };
-    a.onerror = function () { if (aud === a) { aud.onended = null; aud.onerror = null; aud = null; boxTune(i, title); } };
+
+    a.onended = function () {
+        if (aud === a) {
+            playTrack((i + 1) % SONGS.length);
+        }
+    };
+
+    a.onerror = function () {
+        if (aud === a) {
+            status.textContent = 'Unable to load: ' + title;
+            aud = null;
+        }
+    };
+
     var pr = a.play();
-    if (pr && pr.catch) pr.catch(function () { if (aud === a) { aud.onended = null; aud.onerror = null; aud = null; boxTune(i, title); } });
-  }
+
+    if (pr && pr.catch) {
+        pr.catch(function () {
+            if (aud === a) {
+                status.textContent = 'Unable to play: ' + title;
+                aud = null;
+            }
+        });
+    }
+}
   function stopMusic() {
     if (timer) { clearInterval(timer); timer = null; }
     if (aud) { aud.onended = null; aud.onerror = null; aud.pause(); aud = null; }
