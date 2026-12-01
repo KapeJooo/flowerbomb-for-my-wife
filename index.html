@@ -588,7 +588,7 @@ li.on .play::before { border: 0; width: 10px; height: 11px; margin: 0; backgroun
   ];
   // Music-box stand-ins: one short generated tune per track (the real songs can't play inside the page).
   function mkSong(i) {
-    var r = rng(900 + i * 37), root = [60, 62, 57, 64, 59, 61, 57, 60, 58][i];
+    var r = rng(900 + i * 37), root = [60, 62, 57, 64, 59, 61, 57, 60, 58, 60][i];
     var sc = (i % 3 === 1) ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9], n = [];
     for (var b = 0; b < 4; b++) {
       var base = [0, 2, 3, 1][(b + i) % 4];
