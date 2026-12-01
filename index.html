@@ -647,6 +647,7 @@ var FILES = [
       if (stepN >= song.n.length * 3) { playTrack((i + 1) % SONGS.length); return; }
       ping(song.n[stepN % song.n.length]); stepN++;
     }, song.step);
+    } // End of boxTune()
   function playFile(i, src, title) {
     var a = new Audio(src);
     aud = a;
